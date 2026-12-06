@@ -55,7 +55,10 @@ import hashlib
 import json
 from pathlib import Path
 from typing import Optional
+import tiktoken
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+ENCODING_NAME = "cl100k_base"
 
 
 class Chunker:
@@ -79,11 +82,14 @@ class Chunker:
         # Token-aware splitting using tiktoken
         self.text_splitter = (
             RecursiveCharacterTextSplitter.from_tiktoken_encoder(
-                encoding_name="cl100k_base",
+                encoding_name=ENCODING_NAME,
                 chunk_size=chunk_size,
                 chunk_overlap=chunk_overlap
             )
         )
+        # RecursiveCharacterTextSplitter keeps no tokenizer of its own,
+        # so hold the same encoding here for token counts.
+        self._encoding = tiktoken.get_encoding(ENCODING_NAME)
 
     def _generate_metadata(
         self,
@@ -104,7 +110,7 @@ class Chunker:
             "chunk_order": chunk_order,
             "text": chunk,
             "token_count": len(
-                self.text_splitter._tokenizer.encode(chunk)
+                self._encoding.encode(chunk)
             ),
             "character_count": len(chunk),
             "chunk_hash": chunk_hash,
