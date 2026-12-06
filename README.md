@@ -1,5 +1,7 @@
 # SmartScholar
 
+![CI](https://github.com/Achyut0617/Smartscholar/actions/workflows/ci.yml/badge.svg)
+
 SmartScholar is a document-grounded study and research assistant. You point it at a folder of documents (PDF, DOCX or TXT). It indexes them into a local vector database, and you chat with a local LLM whose answers are built from passages retrieved from those documents.
 
 ## Implemented features
@@ -113,11 +115,11 @@ Copy `.env.example` to `.env` for local settings. Never commit `.env`.
 ## Testing
 
 ```bash
-pip install pytest
+pip install pytest langchain-text-splitters tiktoken
 pytest
 ```
 
-The unit tests run without Qdrant, Ollama or downloaded models. Integration tests do not exist yet. See [tests/README.md](tests/README.md).
+The unit tests run without Qdrant, Ollama or downloaded models. They cover the chunker and run in GitHub Actions on every push. Integration tests do not exist yet. See [tests/README.md](tests/README.md).
 
 ## Data safety
 
